@@ -37,6 +37,7 @@ Introduced by: TypeORM
 tbd
 
 # DTOs and Entities
+
 ## Entities
 * Entities are used by Services and Repositories. They embody a row in the database. TypeORM's annotations (`@PrimaryGeneratedColumn()`, `@OneToMany(...)`, etc.) can be attached to the properties.
 * Services return entities to according Controllers.
@@ -51,8 +52,11 @@ export class Folder {
     ...
 }
 ```
+
 ## DTOs
-* DTOs represent the data that is returned to the Client. They can contain any attributes from the according entity and additional data attributes as well.
+* DTOs represent the data that is returned to the Client.
+* DTOs represent the data that is send from Client to the Server.
+* They can contain any attributes from the according entity and additional data attributes as well. Some attributes are optional, e.g. an `id` might not be available when the Client wishes to create a new entity.
 * Controllers take entities from the services, map them to DTOs and return them as response to the Client.
 ```typescript
 export class FolderDto implements IFolderDto {
@@ -62,6 +66,7 @@ export class FolderDto implements IFolderDto {
     ...
 }
 ```
+
 ## DTO interfaces
 * DTO interfaces embody a contract which must be fullfilled by the implementing DTO.
 * They are located in the `shared` folder, so that the Client can import them and use them for the result type of HTTP request.
@@ -74,6 +79,7 @@ export interface IFolderDto {
 }
 ```
 
+Example usage on Client side:
 ```typescript
 loadImage(id: number): Observable<IImageDto> {
     return this.http.get<IImageDto>(`${baseUrl}/image/${id}`);
