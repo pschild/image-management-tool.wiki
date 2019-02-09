@@ -3,10 +3,10 @@
 `Client <- - -> Controller <-----> Service <-----> Repository <-----> Database`
 
 ## Client
-Angular
+tbd
 
 ## Controller
-NestJS
+Introduced by: NestJS
 
 ### Role
 * manages the incoming HTTP requests
@@ -17,7 +17,7 @@ NestJS
 * but does not *do* the work
 
 ## Service
-NestJS
+Introduced by: NestJS
 
 ### Role
 * receives the data it needs from the controller in order to perform its tasks
@@ -28,16 +28,54 @@ NestJS
 * returns a response to the controller
 
 ## Repository
-TypeORM
+Introduced by: TypeORM
 
 ### Role
 * communicates with the database
 
 ## Database
-SQLite
+tbd
 
 # DTOs and Entities
-* DTOs are used by `Client` and `Controller`
-* Entities are used by `Service` and `Repository`
-* Mapping from DTO <-> Entity in `Controller`
-* Mapping from DTO -> JSON in `Controller`, mapping from JSON -> DTO in `Client` (Angular Services)
+## Entities
+* Entities are used by Services and Repositories. They embody a row in the database. TypeORM's annotations (`@PrimaryGeneratedColumn()`, `@OneToMany(...)`, etc.) can be attached to the properties.
+* Services return entities to according Controllers.
+```typescript
+@Entity()
+export class Folder {
+    @PrimaryGeneratedColumn()
+    id: number;
+
+    @Column()
+    name: string;
+    ...
+}
+```
+## DTOs
+* DTOs represent the data that is returned to the Client. They can contain any attributes from the according entity and additional data attributes as well.
+* Controllers take entities from the services, map them to DTOs and return them as response to the Client.
+```typescript
+export class FolderDto implements IFolderDto {
+    id: number;
+    name: string;
+    absolutePath: string;
+    ...
+}
+```
+## DTO interfaces
+* DTO interfaces embody a contract which must be fullfilled by the implementing DTO.
+* They are located in the `shared` folder, so that the Client can import them and use them for the result type of HTTP request.
+```typescript
+export interface IFolderDto {
+    id?: number;
+    name: string;
+    absolutePath: string;
+    ...
+}
+```
+
+```typescript
+loadImage(id: number): Observable<IImageDto> {
+    return this.http.get<IImageDto>(`${baseUrl}/image/${id}`);
+}
+```
