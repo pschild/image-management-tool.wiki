@@ -9,6 +9,7 @@ tbd
 Introduced by: NestJS
 
 ### Role
+* bridge between frontend and backend
 * manages the incoming HTTP requests
 * decides what service should do the work
 * splits up the work into sizable units
